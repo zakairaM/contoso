@@ -1,0 +1,11 @@
+customer_id,first_name,last_name,email,country,created_date
+1,Alice,Martin,alice.martin@contoso.com,United States,2023-01-15
+2,Bob,Johnson,bob.johnson@contoso.com,United Kingdom,2023-02-20
+3,Clara,Schmidt,clara.schmidt@contoso.com,Germany,2023-03-10
+4,David,Dupont,david.dupont@contoso.com,France,2023-04-05
+5,Elena,Garcia,elena.garcia@contoso.com,Spain,2023-05-18
+6,Frank,Rossi,frank.rossi@contoso.com,Italy,2023-06-22
+7,Gina,Tanaka,gina.tanaka@contoso.com,Japan,2023-07-30
+8,Hans,Mueller,hans.mueller@contoso.com,Germany,2023-08-12
+9,Iris,Santos,iris.santos@contoso.com,Brazil,2023-09-01
+10,James,Williams,james.williams@contoso.com,United States,2023-10-14

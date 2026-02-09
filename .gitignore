@@ -1,0 +1,22 @@
+# Generated PDFs (reproducible via generate_pdfs.py)
+docs/*.pdf
+
+# Original assignment brief
+Contoso Assignment.pdf
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini

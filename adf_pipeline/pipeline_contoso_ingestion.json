@@ -1,0 +1,77 @@
+{
+  "name": "PL_Contoso_MetadataDriven_Ingestion",
+  "properties": {
+    "description": "Azure Data Factory pipeline that triggers the Databricks metadata-driven ingestion framework. Runs the orchestrator notebook which executes all stages: metadata setup, raw ingestion, and Data Hub loading.",
+    "activities": [
+      {
+        "name": "Run_Orchestrator_Notebook",
+        "type": "DatabricksNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookPath": "/Repos/contoso-ingestion/notebooks/03_orchestrator",
+          "baseParameters": {}
+        },
+        "linkedServiceName": {
+          "referenceName": "LS_Databricks_Contoso",
+          "type": "LinkedServiceReference"
+        }
+      },
+      {
+        "name": "On_Success_Log",
+        "type": "SetVariable",
+        "dependsOn": [
+          {
+            "activity": "Run_Orchestrator_Notebook",
+            "dependencyConditions": ["Succeeded"]
+          }
+        ],
+        "typeProperties": {
+          "variableName": "pipeline_status",
+          "value": "SUCCESS"
+        }
+      },
+      {
+        "name": "On_Failure_Alert",
+        "type": "WebActivity",
+        "dependsOn": [
+          {
+            "activity": "Run_Orchestrator_Notebook",
+            "dependencyConditions": ["Failed"]
+          }
+        ],
+        "policy": {
+          "timeout": "00:05:00",
+          "retry": 0
+        },
+        "typeProperties": {
+          "url": "https://contoso-alerts.azurewebsites.net/api/pipeline-failure",
+          "method": "POST",
+          "body": {
+            "pipeline": "PL_Contoso_MetadataDriven_Ingestion",
+            "status": "FAILED",
+            "timestamp": "@utcnow()"
+          }
+        }
+      }
+    ],
+    "variables": {
+      "pipeline_status": {
+        "type": "String",
+        "defaultValue": "UNKNOWN"
+      }
+    },
+    "annotations": [
+      "contoso",
+      "metadata-driven",
+      "ingestion"
+    ]
+  },
+  "type": "Microsoft.DataFactory/factories/pipelines"
+}

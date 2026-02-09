@@ -1,0 +1,15 @@
+{
+  "name": "LS_Databricks_Contoso",
+  "properties": {
+    "description": "Linked service connecting Azure Data Factory to the Contoso Databricks workspace.",
+    "type": "AzureDatabricks",
+    "typeProperties": {
+      "domain": "https://adb-<workspace-id>.azuredatabricks.net",
+      "authentication": "MSI",
+      "workspaceResourceId": "/subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.Databricks/workspaces/<workspace-name>",
+      "existingClusterId": "<cluster-id>"
+    },
+    "annotations": []
+  },
+  "type": "Microsoft.DataFactory/factories/linkedservices"
+}
